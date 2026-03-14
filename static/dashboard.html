@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AudioLit Monitor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .glass-card { background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gradient-text { background: linear-gradient(135deg, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .pulse { animation: pulse 2s infinite; }
+        .progress-bar { transition: width 0.5s ease; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white font-sans min-h-screen">
+    <!-- Header -->
+    <header class="glass-card sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <a href="/" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span class="text-xl font-bold">Dashboard Monitor</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-4">
+                <div id="connectionStatus" class="flex items-center gap-2">
+                    <span class="w-3 h-3 bg-yellow-500 rounded-full pulse"></span>
+                    <span class="text-sm text-slate-400">Conectando...</span>
+                </div>
+                <a href="/" class="text-slate-400 hover:text-white"><i class="fas fa-home"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+            <div class="glass-card p-6 rounded-xl">
+                <div class="flex items-center justify-between mb-4">
+                    <i class="fas fa-server text-blue-500 text-2xl"></i>
+                    <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Nodos</span>
+                </div>
+                <p id="nodosCount" class="text-3xl font-bold">0</p>
+                <p class="text-slate-400 text-sm">Conectados</p>
+            </div>
+            <div class="glass-card p-6 rounded-xl">
+                <div class="flex items-center justify-between mb-4">
+                    <i class="fas fa-music text-purple-500 text-2xl"></i>
+                    <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">MIDI</span>
+                </div>
+                <p id="eventosCount" class="text-3xl font-bold">0</p>
+                <p class="text-slate-400 text-sm">Eventos</p>
+            </div>
+            <div class="glass-card p-6 rounded-xl">
+                <div class="flex items-center justify-between mb-4">
+                    <i class="fas fa-comments text-green-500 text-2xl"></i>
+                    <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">Chat</span>
+                </div>
+                <p id="chatCount" class="text-3xl font-bold">0</p>
+                <p class="text-slate-400 text-sm">Mensajes</p>
+            </div>
+            <div class="glass-card p-6 rounded-xl">
+                <div class="flex items-center justify-between mb-4">
+                    <i class="fas fa-gamepad text-orange-500 text-2xl"></i>
+                    <span class="text-xs bg-orange-500/20 text-orange-400 px-2 py-1 rounded">Juego</span>
+                </div>
+                <p id="juegoStatus" class="text-lg font-bold">Inactivo</p>
+                <p class="text-slate-400 text-sm">Estado</p>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Nodos Panel -->
+            <div class="lg:col-span-2 glass-card rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold flex items-center gap-2">
+                        <i class="fas fa-server text-blue-500"></i> Nodos Procesadores
+                    </h2>
+                    <button onclick="solicitarEstado()" class="text-sm bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-sync-alt"></i> Actualizar
+                    </button>
+                </div>
+                <div id="nodosList" class="space-y-4">
+                    <div class="text-slate-400 text-center py-8">
+                        <i class="fas fa-server text-4xl mb-4 opacity-50"></i>
+                        <p>No hay nodos conectados</p>
+                        <p class="text-sm">Inicia un nodo procesador para verlo aquí</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Panel -->
+            <div class="glass-card rounded-2xl p-6">
+                <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                    <i class="fas fa-stream text-purple-500"></i> Eventos Recientes
+                </h2>
+                <div id="eventosList" class="space-y-3 max-h-96 overflow-y-auto">
+                    <div class="text-slate-400 text-center py-8">
+                        <i class="fas fa-clock text-4xl mb-4 opacity-50"></i>
+                        <p>Esperando eventos...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MIDI Events Visualizer -->
+        <div class="glass-card rounded-2xl p-6 mt-8">
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <i class="fas fa-music text-pink-500"></i> Eventos MIDI en Tiempo Real
+            </h2>
+            <div id="midiVisualizer" class="h-32 bg-slate-800 rounded-xl flex items-end justify-center gap-1 p-4 overflow-hidden">
+                <!-- MIDI bars will be added here -->
+                <p class="text-slate-500 text-sm">Los eventos MIDI aparecerán aquí</p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="glass-card rounded-2xl p-6 mt-8">
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <i class="fas fa-terminal text-green-500"></i> Acciones Rápidas
+            </h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                <a href="/chat" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 p-4 rounded-xl text-center transition">
+                    <i class="fas fa-comments text-2xl mb-2"></i>
+                    <p class="font-semibold">Abrir Chat</p>
+                </a>
+                <a href="/trivia" class="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 p-4 rounded-xl text-center transition">
+                    <i class="fas fa-gamepad text-2xl mb-2"></i>
+                    <p class="font-semibold">Jugar Trivia</p>
+                </a>
+                <a href="/api/docs" target="_blank" class="bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700 p-4 rounded-xl text-center transition">
+                    <i class="fas fa-book text-2xl mb-2"></i>
+                    <p class="font-semibold">API Docs</p>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let ws = null;
+        let reconnectAttempts = 0;
+
+        function conectarWebSocket() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            ws = new WebSocket(`${protocol}//${window.location.host}/ws/dashboard`);
+
+            ws.onopen = () => {
+                console.log('WebSocket conectado');
+                document.getElementById('connectionStatus').innerHTML = `
+                    <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                    <span class="text-sm text-green-400">Conectado</span>
+                `;
+                reconnectAttempts = 0;
+            };
+
+            ws.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                procesarMensaje(data);
+            };
+
+            ws.onclose = () => {
+                document.getElementById('connectionStatus').innerHTML = `
+                    <span class="w-3 h-3 bg-red-500 rounded-full pulse"></span>
+                    <span class="text-sm text-red-400">Desconectado</span>
+                `;
+                if (reconnectAttempts < 5) {
+                    reconnectAttempts++;
+                    setTimeout(conectarWebSocket, 3000);
+                }
+            };
+
+            ws.onerror = (error) => {
+                console.error('WebSocket error:', error);
+            };
+        }
+
+        function procesarMensaje(data) {
+            if (data.tipo === 'actualizacion' || data.tipo === 'estado_inicial') {
+                actualizarEstado(data.datos);
+                if (data.eventos_recientes) {
+                    actualizarEventos(data.eventos_recientes);
+                }
+            }
+        }
+
+        function actualizarEstado(estado) {
+            document.getElementById('nodosCount').textContent = Object.keys(estado.nodos || {}).length;
+            document.getElementById('eventosCount').textContent = estado.total_eventos || 0;
+            document.getElementById('chatCount').textContent = estado.chat_mensajes || 0;
+            document.getElementById('juegoStatus').textContent = estado.juego?.activo ? 'Activo' : 'Inactivo';
+
+            actualizarNodos(estado.nodos || {});
+        }
+
+        function actualizarNodos(nodos) {
+            const container = document.getElementById('nodosList');
+            if (Object.keys(nodos).length === 0) {
+                container.innerHTML = `
+                    <div class="text-slate-400 text-center py-8">
+                        <i class="fas fa-server text-4xl mb-4 opacity-50"></i>
+                        <p>No hay nodos conectados</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = Object.entries(nodos).map(([nombre, info]) => {
+                const estadoColor = info.estado === 'completado' ? 'green' : info.estado === 'procesando' ? 'blue' : 'yellow';
+                return `
+                    <div class="bg-slate-800 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <span class="w-3 h-3 bg-${estadoColor}-500 rounded-full"></span>
+                                <span class="font-semibold">${nombre}</span>
+                            </div>
+                            <span class="text-sm text-slate-400">${info.estado}</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full progress-bar" style="width: ${info.progreso}%"></div>
+                        </div>
+                        <div class="flex justify-between mt-2 text-sm text-slate-400">
+                            <span>${info.archivo || 'Sin archivo'}</span>
+                            <span>${info.progreso}%</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function actualizarEventos(eventos) {
+            const container = document.getElementById('eventosList');
+            if (eventos.length === 0) {
+                return;
+            }
+
+            container.innerHTML = eventos.slice(-10).reverse().map(evento => {
+                const iconos = {
+                    'midi_evento': 'fa-music text-purple-500',
+                    'evento_sonado': 'fa-volume-up text-pink-500',
+                    'nodo_conectado': 'fa-plug text-green-500',
+                    'nodo_completado': 'fa-check-circle text-green-500',
+                    'chat_mensaje': 'fa-comment text-blue-500'
+                };
+                const icono = iconos[evento.tipo] || 'fa-info-circle text-slate-500';
+                
+                return `
+                    <div class="bg-slate-800 rounded-lg p-3 flex items-start gap-3">
+                        <i class="fas ${icono} mt-1"></i>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium truncate">${evento.tipo}</p>
+                            <p class="text-xs text-slate-400 truncate">${JSON.stringify(evento.datos).slice(0, 50)}...</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Actualizar visualizador MIDI
+            const midiEventos = eventos.filter(e => e.tipo === 'midi_evento' || e.tipo === 'evento_sonado');
+            if (midiEventos.length > 0) {
+                actualizarMidiVisualizer(midiEventos.slice(-20));
+            }
+        }
+
+        function actualizarMidiVisualizer(eventos) {
+            const container = document.getElementById('midiVisualizer');
+            container.innerHTML = eventos.map(e => {
+                const nota = e.datos?.nota || 60;
+                const velocidad = e.datos?.velocidad || 64;
+                const altura = Math.max(10, (nota - 36) * 1.5);
+                const opacidad = velocidad / 127;
+                return `<div class="w-3 bg-gradient-to-t from-blue-500 to-purple-500 rounded-t" style="height: ${altura}px; opacity: ${opacidad}"></div>`;
+            }).join('');
+        }
+
+        function solicitarEstado() {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({ tipo: 'solicitar_estado' }));
+            }
+        }
+
+        // Cargar estado inicial via API
+        async function cargarEstadoInicial() {
+            try {
+                const response = await fetch('/api/estado');
+                const estado = await response.json();
+                actualizarEstado(estado);
+            } catch (error) {
+                console.error('Error cargando estado:', error);
+            }
+        }
+
+        // Inicializar
+        cargarEstadoInicial();
+        conectarWebSocket();
+    </script>
+</body>
+</html>

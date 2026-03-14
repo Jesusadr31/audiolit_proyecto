@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioLit | Sistema Distribuido de Sonorización Literaria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+        @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); } 50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.8); } }
+        @keyframes wave { 0% { transform: scaleY(1); } 50% { transform: scaleY(0.5); } 100% { transform: scaleY(1); } }
+        .float-animation { animation: float 3s ease-in-out infinite; }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        .wave-bar { animation: wave 0.5s ease-in-out infinite; }
+        .gradient-text { background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .glass-card { background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .hover-scale { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-scale:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white font-sans min-h-screen">
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass-card">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-music text-white"></i>
+                </div>
+                <span class="text-2xl font-bold gradient-text">AudioLit</span>
+            </div>
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#features" class="hover:text-blue-400 transition">Características</a>
+                <a href="#arquitectura" class="hover:text-blue-400 transition">Arquitectura</a>
+                <a href="#video" class="hover:text-blue-400 transition">Demo</a>
+                <a href="/dashboard" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <!-- Audio Visualizer Animation -->
+            <div class="flex justify-center gap-1 mb-8">
+                <div class="w-2 h-16 bg-blue-500 rounded wave-bar" style="animation-delay: 0s;"></div>
+                <div class="w-2 h-20 bg-purple-500 rounded wave-bar" style="animation-delay: 0.1s;"></div>
+                <div class="w-2 h-12 bg-pink-500 rounded wave-bar" style="animation-delay: 0.2s;"></div>
+                <div class="w-2 h-24 bg-blue-400 rounded wave-bar" style="animation-delay: 0.3s;"></div>
+                <div class="w-2 h-16 bg-purple-400 rounded wave-bar" style="animation-delay: 0.4s;"></div>
+                <div class="w-2 h-20 bg-pink-400 rounded wave-bar" style="animation-delay: 0.5s;"></div>
+                <div class="w-2 h-14 bg-blue-500 rounded wave-bar" style="animation-delay: 0.6s;"></div>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                Transforma <span class="gradient-text">Literatura</span><br>en <span class="gradient-text">Música</span>
+            </h1>
+            <p class="text-xl text-slate-400 mb-10 max-w-3xl mx-auto">
+                Sistema distribuido que analiza obras clásicas como <strong>El Quijote</strong> y <strong>El Cantar de Mío Cid</strong> 
+                para generar composiciones MIDI únicas basadas en la estructura lingüística del texto.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="/dashboard" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 rounded-full font-semibold transition flex items-center gap-2 pulse-glow">
+                    <i class="fas fa-play"></i> Explorar Dashboard
+                </a>
+                <a href="/chat" class="glass-card hover:bg-slate-700 text-white px-8 py-4 rounded-full font-semibold transition flex items-center gap-2">
+                    <i class="fas fa-comments"></i> Chat en Vivo
+                </a>
+                <a href="/trivia" class="glass-card hover:bg-slate-700 text-white px-8 py-4 rounded-full font-semibold transition flex items-center gap-2">
+                    <i class="fas fa-gamepad"></i> Jugar Trivia
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16">
+                <span class="gradient-text">Características</span> del Sistema
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="glass-card p-8 rounded-2xl hover-scale">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-server text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Arquitectura Distribuida</h3>
+                    <p class="text-slate-400">Procesamiento paralelo con múltiples nodos que trabajan simultáneamente sobre diferentes textos.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl hover-scale">
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-700 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-book-open text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Análisis Literario</h3>
+                    <p class="text-slate-400">Tokenización, cuantificación y normalización de estructuras gramaticales para mapeo musical.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl hover-scale">
+                    <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-pink-700 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-music text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Generación MIDI</h3>
+                    <p class="text-slate-400">Algoritmo que convierte métricas textuales en notas musicales con escalas configurables.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl hover-scale">
+                    <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bolt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Tiempo Real</h3>
+                    <p class="text-slate-400">WebSockets para visualización instantánea del progreso y eventos del sistema.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="arquitectura" class="py-20 px-6 bg-slate-800/50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16">
+                <span class="gradient-text">Arquitectura</span> del Sistema
+            </h2>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="glass-card p-6 rounded-xl flex items-start gap-4">
+                        <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Servidor Central (TCP/IP)</h4>
+                            <p class="text-slate-400">Coordina comunicaciones, gestiona chat, juego trivia y eventos MIDI. Puerto 5000.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl flex items-start gap-4">
+                        <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Monitor/Orquestador</h4>
+                            <p class="text-slate-400">Distribuye tareas a nodos, recibe eventos y visualiza estado global del sistema.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl flex items-start gap-4">
+                        <div class="w-12 h-12 bg-pink-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Nodos Procesadores</h4>
+                            <p class="text-slate-400">Procesan textos literarios y generan eventos MIDI usando algoritmo de sonorización.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl flex items-start gap-4">
+                        <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">API FastAPI</h4>
+                            <p class="text-slate-400">REST endpoints y WebSockets para interfaz web moderna. Puerto 8000.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-2xl">
+                    <h4 class="font-bold text-xl mb-6 text-center">Algoritmo MIDI</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <span class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-sm font-bold">1</span>
+                            <div>
+                                <p class="font-semibold">Tokenización</p>
+                                <p class="text-sm text-slate-400">División en oraciones y palabras</p>
+                            </div>
+                        </div>
+                        <div class="w-0.5 h-6 bg-slate-600 ml-4"></div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">2</span>
+                            <div>
+                                <p class="font-semibold">Cuantificación</p>
+                                <p class="text-sm text-slate-400">Cálculo de métricas (longitud, ASCII, complejidad)</p>
+                            </div>
+                        </div>
+                        <div class="w-0.5 h-6 bg-slate-600 ml-4"></div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center text-sm font-bold">3</span>
+                            <div>
+                                <p class="font-semibold">Normalización</p>
+                                <p class="text-sm text-slate-400">f(x) = (x - min) × 127 / (max - min)</p>
+                            </div>
+                        </div>
+                        <div class="w-0.5 h-6 bg-slate-600 ml-4"></div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-sm font-bold">4</span>
+                            <div>
+                                <p class="font-semibold">Generación MIDI</p>
+                                <p class="text-sm text-slate-400">Creación de notas con librería mido</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section id="video" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-8">
+                <span class="gradient-text">Demostración</span> en Video
+            </h2>
+            <div class="glass-card rounded-2xl overflow-hidden">
+                <video src="/resources/Video_DemostrativoSD.mp4" controls class="w-full aspect-video bg-black"></video>
+            </div>
+            <p class="mt-6 text-slate-400 italic">
+                Demostración técnica del procesamiento distribuido y la generación de audio MIDI en tiempo real.
+            </p>
+        </div>
+    </section>
+
+    <!-- Apps Section -->
+    <section class="py-20 px-6 bg-slate-800/50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16">
+                <span class="gradient-text">Aplicaciones</span> Interactivas
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <a href="/dashboard" class="glass-card p-8 rounded-2xl hover-scale block">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-chart-line text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4">Dashboard</h3>
+                    <p class="text-slate-400 text-center">Monitorea nodos, progreso de procesamiento y eventos MIDI en tiempo real.</p>
+                </a>
+                <a href="/chat" class="glass-card p-8 rounded-2xl hover-scale block">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-comments text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4">Chat</h3>
+                    <p class="text-slate-400 text-center">Chat bidireccional con mensajes públicos, privados y comandos especiales.</p>
+                </a>
+                <a href="/trivia" class="glass-card p-8 rounded-2xl hover-scale block">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-gamepad text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4">Trivia Literaria</h3>
+                    <p class="text-slate-400 text-center">Juego de preguntas sobre El Quijote y Mío Cid. ¡Compite en tiempo real!</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register Section -->
+    <section id="registro" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 p-1 rounded-3xl">
+                <div class="bg-slate-900 p-10 rounded-3xl text-center">
+                    <h2 class="text-3xl font-bold mb-4">¿Quieres recibir actualizaciones?</h2>
+                    <p class="text-slate-400 mb-8">Regístrate para conocer nuevas funcionalidades y mejoras del sistema.</p>
+                    <form id="emailForm" class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+                        <input type="email" id="email" placeholder="tu@correo.com" required
+                            class="flex-1 px-6 py-3 rounded-full bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none">
+                        <button type="submit" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-3 rounded-full font-bold transition">
+                            Suscribirme
+                        </button>
+                    </form>
+                    <p id="responseMessage" class="mt-4 font-medium"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 px-6 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-music text-sm"></i>
+                </div>
+                <span class="font-bold">AudioLit</span>
+            </div>
+            <p class="text-slate-500 text-center">&copy; 2026 Proyecto de Sistemas Distribuidos. Desarrollado con Python, FastAPI y WebSockets.</p>
+            <div class="flex gap-4">
+                <a href="/api/docs" class="text-slate-400 hover:text-white transition"><i class="fas fa-book"></i> API Docs</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const form = document.getElementById('emailForm');
+        const responseMessage = document.getElementById('responseMessage');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            responseMessage.textContent = "Enviando...";
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    responseMessage.textContent = "¡Éxito! Te avisaremos pronto.";
+                    responseMessage.className = "mt-4 font-medium text-green-400";
+                    form.reset();
+                } else {
+                    responseMessage.textContent = data.detail || 'Error al registrar.';
+                    responseMessage.className = "mt-4 font-medium text-red-400";
+                }
+            } catch (error) {
+                responseMessage.textContent = "Error de conexión.";
+                responseMessage.className = "mt-4 font-medium text-red-400";
+            }
+        });
+    </script>
+</body>
+</html>
